@@ -1,0 +1,88 @@
+/* Home 頁面 - 日式櫻花粉和木質咖啡色調
+   設計風格：日式和風 + 溫暖極簡主義
+   核心原則：寧靜秩序、溫暖親切、直觀易用、細節精緻
+*/
+
+/* 動畫定義 */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeftOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+/* 卡片進入動畫 */
+.bg-white {
+  animation: slideUpFade 0.3s ease-out;
+}
+
+/* 按鈕懸停效果 */
+button:not(:disabled) {
+  transition: all 0.2s ease-out;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 111, 71, 0.15);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* 輸入框焦點效果 */
+input:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+}
+
+/* 記帳記錄項目懸停 */
+.bg-\[\#F5E6E8\]:hover {
+  transition: all 0.2s ease-out;
+}
+
+/* 刪除按鈕動畫 */
+.text-\[\#D97E6F\]:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-out;
+}
+
+/* 響應式設計 - 手機優先 */
+@media (max-width: 480px) {
+  .max-w-md {
+    width: 100%;
+  }
+  
+  input,
+  select {
+    font-size: 16px; /* 防止 iOS 自動放大 */
+  }
+}
+
+/* 深色模式支援（未來擴展） */
+@media (prefers-color-scheme: dark) {
+  /* 保留淺色主題，暫不支援深色模式 */
+}
+
+/* 打印樣式 */
+@media print {
+  .sticky {
+    position: static;
+  }
+}
